@@ -1,0 +1,1 @@
+install_nightly_package "lksh-R59c" "https://deb.debian.org/debian/pool/main/m/mksh/mksh_59c.orig.tar.gz#77ae1665a337f1c48c61d6b961db3e52119b38e58884d1c89684af31f87bc506" mksh lksh bin_install

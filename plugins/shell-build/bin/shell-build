@@ -678,7 +678,7 @@ is_shell_package() {
   # Inline definitions have no shell-specific filename, so recognize the
   # shell families bundled with shenv as well.
   case "${1%%-*}" in
-  bash | dash | fish | mksh | yash | zsh ) return 0 ;;
+  bash | dash | fish | ksh | lksh | mksh | posh | tcsh | yash | zsh ) return 0 ;;
   esac
   return 1
 }
@@ -836,6 +836,42 @@ build_package_make_install() {
 
   { "$MAKE" "${!PACKAGE_MAKE_INSTALL_TARGET:-install}" $MAKE_INSTALL_OPTS ${!PACKAGE_MAKE_INSTALL_OPTS} "${!PACKAGE_MAKE_INSTALL_OPTS_ARRAY}"
   } >&4 2>&1
+}
+
+build_package_cmake() {
+  if [ "${MAKEOPTS+defined}" ]; then
+    MAKE_OPTS="$MAKEOPTS"
+  elif [ -z "${MAKE_OPTS+defined}" ]; then
+    MAKE_OPTS="-j $(num_cpu_cores)"
+  fi
+
+  { cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX_PATH" \
+      $CMAKE_OPTS $SHELL_CMAKE_OPTS "${SHELL_CMAKE_OPTS_ARRAY[@]}"
+    cmake --build build -- $MAKE_OPTS $SHELL_MAKE_OPTS "${SHELL_MAKE_OPTS_ARRAY[@]}"
+    cmake --install build
+  } >&4 2>&1
+}
+
+build_package_ksh() {
+  # Link AST libraries into ksh so the installed shell does not need build-tree libraries.
+  local -x AST_NO_DYLIB=1
+
+  # ksh93 uses the AST build driver instead of configure and make install.
+  { sh bin/package make
+    sh bin/package install "$PREFIX_PATH"
+  } >&4 2>&1
+}
+
+build_package_lksh() {
+  # The mksh sources produce the separate lksh executable with -L.
+  sh ./Build.sh -L >&4 2>&1
+}
+
+build_package_posh() {
+  # Debian's source archive needs bootstrap files and an updated version macro.
+  printf 'define(POSH_VERSION, %s)\n' "${1#posh-}" > acinclude.m4
+  autoreconf --force --install >&4 2>&1
+  build_package_standard "$@"
 }
 
 # FIXME: build_script and autogen do the same thing, just with a different script name

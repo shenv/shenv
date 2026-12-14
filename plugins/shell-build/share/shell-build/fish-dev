@@ -1,1 +1,1 @@
-install_git "fish-dev" "https://github.com/fish-shell/fish-shell.git" master autoreconf standard
+install_git "fish-dev" "https://github.com/fish-shell/fish-shell.git" master cmake

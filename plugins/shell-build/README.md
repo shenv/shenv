@@ -71,6 +71,32 @@ To see a list of all available shell versions, run `shenv install --list`. You
 may also tab-complete available shell versions if your shenv installation is
 properly configured.
 
+### Shell families and build requirements
+
+Bundled definitions support Bash, Dash, Fish, ksh93, lksh, mksh, posh, tcsh, Yash, and Zsh.
+Use the shell name and version together, for example, `shenv install tcsh-6.24.16`.
+The ksh definitions use the maintained [ksh93u+m sources](https://github.com/ksh93/ksh).
+The lksh definitions build the legacy shell from the mksh sources.
+
+All source builds require a C compiler and standard Unix build tools.
+Additional requirements depend on the selected shell:
+
+| Shell | Additional build requirements |
+| --- | --- |
+| Fish 4.9.3 and `fish-dev` | CMake 3.15 or later, Rust 1.85 or later, Cargo, and network access for build dependencies |
+| posh 0.14.6 | Autoconf 2.72 or later and Automake |
+| tcsh, Yash, Zsh | Curses development headers and libraries for terminal support |
+| Definitions distributed as `.tar.xz` | xz and a tar implementation with xz support |
+
+Modern Fish uses CMake; older Fish definitions use their original build systems.
+Set `CMAKE_OPTS` or `SHELL_CMAKE_OPTS` to pass CMake options, for example, `SHELL_CMAKE_OPTS="-DWITH_DOCS=OFF"`.
+The CMake strategy passes `MAKE_OPTS` and `SHELL_MAKE_OPTS` to the build tool.
+It installs with `cmake --install`; configure options and make install options do not apply.
+ksh93 uses its own `bin/package` driver and accepts compiler settings through `CC` and `CCFLAGS`.
+
+Historical definitions remain available for compatibility testing.
+Their availability does not imply upstream support or security fixes.
+
 ### Using `shell-build` standalone
 
 If you have installed shell-build as a standalone program, you can use the

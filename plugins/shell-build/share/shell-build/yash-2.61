@@ -1,0 +1,3 @@
+# Yash's configure script does not accept the default --libdir option.
+SHELL_CONFIGURE_OPTS_ARRAY=()
+install_package "yash-2.61" "https://github.com/magicant/yash/releases/download/2.61/yash-2.61.tar.gz#e2429ab497f1e7e3984ba9ac5fdf54a9ec0a0e42d8c82a85aac44bf3c06e3ae0"

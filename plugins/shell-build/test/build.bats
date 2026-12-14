@@ -110,6 +110,19 @@ OUT
   unstub shasum
 }
 
+@test "current Bash release builds without an EOL warning" {
+  cached_tarball "bash-5.3"
+  stub shasum "echo 0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba"
+  stub_make_install
+
+  run shell-build "bash-5.3" "$INSTALL_ROOT"
+
+  assert_success
+  refute grep -q "WARNING:" <<<"$output"
+  unstub make
+  unstub shasum
+}
+
 @test "shell without a verified EOL policy builds without a warning" {
   # A newer release alone does not establish an upstream end-of-life policy.
   cached_tarball "fish-2.7.0"

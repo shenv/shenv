@@ -8,6 +8,16 @@ NUM_DEFINITIONS="$(find "$BATS_TEST_DIRNAME"/../share/shell-build -maxdepth 1 -t
   assert_success
   assert_output_contains "bash-4.4"
   assert_output_contains "fish-2.7.0"
+  assert_output_contains "bash-5.3"
+  assert_output_contains "dash-0.5.13.5"
+  assert_output_contains "fish-4.9.3"
+  assert_output_contains "ksh-1.0.10"
+  assert_output_contains "lksh-R59c"
+  assert_output_contains "mksh-R59c"
+  assert_output_contains "posh-0.14.6"
+  assert_output_contains "tcsh-6.24.16"
+  assert_output_contains "yash-2.61"
+  assert_output_contains "zsh-5.9.2"
   assert [ "${#lines[*]}" -eq "$NUM_DEFINITIONS" ]
 }
 
